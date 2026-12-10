@@ -28,7 +28,7 @@ jobs:
         run: xcodebuild -version
 
       - name: Install tools
-        run: brew install xcodegen cocoapods
+        run: brew install xcodegen
 
       - name: Configure app bundle id
         env:

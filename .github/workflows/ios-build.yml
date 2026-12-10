@@ -28,7 +28,7 @@ jobs:
         run: xcodebuild -version
 
       - name: Install tools
-        run: brew install xcodegen
+        run: brew install xcodegen cocoapods
 
       - name: Configure app bundle id
         env:
@@ -43,11 +43,14 @@ jobs:
       - name: Generate project
         run: xcodegen generate
 
+      - name: Install CocoaPods dependencies
+        run: pod install
+
       - name: Build unsigned and resignable apps
         run: |
           set -euo pipefail
           xcodebuild \
-            -project "$PROJECT" \
+            -workspace "RokidLyricsIOS.xcworkspace" \
             -scheme "$SCHEME" \
             -configuration Release \
             -sdk iphoneos \
